@@ -148,32 +148,136 @@ def generate_california_articles(company_data: CompanyFormation) -> BytesIO:
 def generate_california_llc_certificate(company_data: CompanyFormation) -> BytesIO:
     buffer = BytesIO()
     c = canvas.Canvas(buffer, pagesize=letter)
-    
+
     # Set up the document
     c.setFont("Helvetica-Bold", 16)
     c.drawCentredString(300, 750, "ARTICLES OF ORGANIZATION")
     c.setFont("Helvetica", 12)
-    
+
     # Article I - Company Name
     c.drawString(50, 700, "ARTICLE I: The name of the limited liability company is:")
     c.drawString(70, 680, company_data.company_name)
-    
+
     # Article II - Purpose
     c.drawString(50, 630, "ARTICLE II: The purpose of the limited liability company is to engage in any lawful business.")
-    
+
     # Article III - Agent for Service
     c.drawString(50, 560, "ARTICLE III: The name and address in California of the LLC's initial agent for service of process is:")
     c.drawString(70, 540, "California Registered Agent, Inc.")
     c.drawString(70, 520, "123 Main Street")
     c.drawString(70, 500, "Los Angeles, CA 90001")
-    
+
     # Execution
     c.drawString(50, 200, f"IN WITNESS WHEREOF, the undersigned has executed these Articles of Organization this {datetime.now().strftime('%d')} day of")
     c.drawString(50, 180, f"{datetime.now().strftime('%B, %Y')}.")
-    
+
     c.drawString(50, 100, "Authorized Person:")
     c.drawString(70, 80, company_data.incorporator_name)
-    
+
+    c.save()
+    buffer.seek(0)
+    return buffer
+
+def generate_newyork_articles(company_data: CompanyFormation) -> BytesIO:
+    buffer = BytesIO()
+    c = canvas.Canvas(buffer, pagesize=letter)
+
+    # Set up the document
+    c.setFont("Helvetica-Bold", 16)
+    c.drawCentredString(300, 750, "CERTIFICATE OF INCORPORATION")
+    c.setFont("Helvetica-Bold", 12)
+    c.drawCentredString(300, 730, "OF")
+    c.drawCentredString(300, 710, company_data.company_name.upper())
+    c.setFont("Helvetica-Bold", 11)
+    c.drawCentredString(300, 690, "Under Section 402 of the Business Corporation Law")
+
+    c.setFont("Helvetica", 12)
+
+    # Article First - Company Name
+    c.drawString(50, 640, "FIRST: The name of the corporation is:")
+    c.drawString(70, 620, company_data.company_name)
+
+    # Article Second - Purpose
+    c.drawString(50, 570, "SECOND: The purpose or purposes for which the corporation is formed is to engage in")
+    c.drawString(50, 550, "any lawful act or activity for which corporations may be organized under the Business")
+    c.drawString(50, 530, "Corporation Law, provided that the corporation is not formed to engage in any act or")
+    c.drawString(50, 510, "activity requiring the consent or approval of any state official, department, board,")
+    c.drawString(50, 490, "agency or other body.")
+
+    # Article Third - Office Location
+    c.drawString(50, 440, "THIRD: The office of the corporation is to be located in New York County,")
+    c.drawString(50, 420, "State of New York.")
+
+    # Article Fourth - Authorized Shares
+    c.drawString(50, 370, "FOURTH: The aggregate number of shares which the corporation shall have the authority")
+    c.drawString(50, 350, "to issue is 200 shares of no par value.")
+
+    # Article Fifth - Registered Agent
+    c.drawString(50, 300, "FIFTH: The Secretary of State is designated as agent of the corporation upon whom")
+    c.drawString(50, 280, "process against it may be served. The address to which the Secretary of State shall")
+    c.drawString(50, 260, "mail a copy of any process against the corporation served upon him or her is:")
+    c.drawString(70, 240, "123 Main Street, New York, NY 10001")
+
+    # Incorporator
+    c.drawString(50, 180, f"IN WITNESS WHEREOF, the undersigned incorporator, being at least eighteen (18) years")
+    c.drawString(50, 160, f"of age, hereby forms this corporation under the Business Corporation Law of the")
+    c.drawString(50, 140, f"State of New York, this {datetime.now().strftime('%d')} day of {datetime.now().strftime('%B, %Y')}.")
+
+    c.drawString(50, 80, "Incorporator:")
+    c.drawString(70, 60, company_data.incorporator_name)
+    c.drawString(70, 40, "123 Main Street, New York, NY 10001")
+
+    c.save()
+    buffer.seek(0)
+    return buffer
+
+def generate_newyork_llc_certificate(company_data: CompanyFormation) -> BytesIO:
+    buffer = BytesIO()
+    c = canvas.Canvas(buffer, pagesize=letter)
+
+    # Set up the document
+    c.setFont("Helvetica-Bold", 16)
+    c.drawCentredString(300, 750, "ARTICLES OF ORGANIZATION")
+    c.setFont("Helvetica-Bold", 12)
+    c.drawCentredString(300, 730, "OF")
+    c.drawCentredString(300, 710, company_data.company_name.upper())
+    c.setFont("Helvetica-Bold", 11)
+    c.drawCentredString(300, 690, "Under Section 203 of the Limited Liability Company Law")
+
+    c.setFont("Helvetica", 12)
+
+    # Article First - Company Name
+    c.drawString(50, 640, "FIRST: The name of the limited liability company is:")
+    c.drawString(70, 620, company_data.company_name)
+
+    # Article Second - County
+    c.drawString(50, 570, "SECOND: The county within this state in which the office of the limited liability")
+    c.drawString(50, 550, "company is to be located is: New York County.")
+
+    # Article Third - Dissolution Date (if any)
+    c.drawString(50, 500, "THIRD: The limited liability company is to be dissolved on:")
+    c.drawString(70, 480, "[No specific date]")
+
+    # Article Fourth - Secretary of State as Agent
+    c.drawString(50, 430, "FOURTH: The Secretary of State is designated as agent of the limited liability company")
+    c.drawString(50, 410, "upon whom process against it may be served. The address within or without this state")
+    c.drawString(50, 390, "to which the Secretary of State shall mail a copy of any process served against him or")
+    c.drawString(50, 370, "her is:")
+    c.drawString(70, 350, "123 Main Street")
+    c.drawString(70, 330, "New York, NY 10001")
+
+    # Article Fifth - Effective Date (optional)
+    c.drawString(50, 280, "FIFTH: The effective date of the Articles of Organization shall be upon filing.")
+
+    # Organizer
+    c.drawString(50, 180, f"IN WITNESS WHEREOF, this certificate has been subscribed this {datetime.now().strftime('%d')} day of")
+    c.drawString(50, 160, f"{datetime.now().strftime('%B, %Y')} by the undersigned who affirms that the statements made")
+    c.drawString(50, 140, f"herein are true under penalties of perjury.")
+
+    c.drawString(50, 80, "Organizer:")
+    c.drawString(70, 60, company_data.incorporator_name)
+    c.drawString(70, 40, "123 Main Street, New York, NY 10001")
+
     c.save()
     buffer.seek(0)
     return buffer
@@ -208,9 +312,16 @@ def form_company():
                 pdf_buffer = generate_california_llc_certificate(company_data)
             else:
                 return jsonify({"error": "Unsupported company type"}), 400
+        elif company_data.state_of_formation == 'NY':
+            if company_data.company_type == 'corporation':
+                pdf_buffer = generate_newyork_articles(company_data)
+            elif company_data.company_type == 'LLC':
+                pdf_buffer = generate_newyork_llc_certificate(company_data)
+            else:
+                return jsonify({"error": "Unsupported company type"}), 400
         else:
             return jsonify({
-                "error": "Only Delaware and California entities are supported at this time"
+                "error": "Only Delaware, California, and New York entities are supported at this time"
             }), 400
     
         return send_file(
@@ -248,6 +359,18 @@ def form_company_schema():
             "state_of_formation": "CA",
             "company_type": "LLC",
             "incorporator_name": "Emily Chen"
+        },
+        {
+            "company_name": "Empire State Corp.",
+            "state_of_formation": "NY",
+            "company_type": "corporation",
+            "incorporator_name": "Robert Williams"
+        },
+        {
+            "company_name": "Manhattan Ventures, LLC",
+            "state_of_formation": "NY",
+            "company_type": "LLC",
+            "incorporator_name": "Sarah Thompson"
         }
     ]
     return jsonify(examples)
